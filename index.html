@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Your Name] — Curriculum Vitae</title>
+<title>Wayne Marr Lazam — Curriculum Vitae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -426,15 +426,15 @@
     flex: 0 0 100%;
     scroll-snap-align: start;
     aspect-ratio: 16 / 10;
-    background:
-      repeating-linear-gradient(135deg, var(--chip-bg), var(--chip-bg) 8px, transparent 8px, transparent 16px);
+    /* background:
+      repeating-linear-gradient(135deg, var(--chip-bg), var(--chip-bg) 8px, transparent 8px, transparent 16px); */
     background-color: var(--surface-raised);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--muted);
   }
-  .img-placeholder svg { width: 22px; height: 22px; opacity: 0.6; }
+  .img-placeholder img { width: 100%; height: 100%; opacity: 0.6; }
   .carousel-arrow {
     position: absolute;
     top: 50%;
@@ -609,13 +609,13 @@
 </style>
 </head>
 <body data-theme="light">
-<div class="paper-texture"></div>
+<!-- <div class="paper-texture"></div> -->
 
 <nav class="nav">
   <div class="nav-inner">
     <div class="nav-id">
-      <span class="nav-mark">JC</span>
-      <span>[Your Name] · Curriculum&nbsp;Vitae</span>
+      <!-- <span class="nav-mark">JC</span> -->
+      <span>Curriculum&nbsp;Vitae</span>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark / light mode">
@@ -626,6 +626,15 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
         <span class="full">Download PDF</span>
       </button>
+      <button class="btn btn-primary" id="printBtn">
+         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="7" y="2.5" width="10" height="5.5"></rect>
+    <rect x="3" y="8" width="18" height="8.5" rx="1"></rect>
+    <rect x="6.5" y="14.5" width="11" height="7"></rect>
+    <circle cx="17.5" cy="11.5" r="0.5" fill="currentColor" stroke="none"></circle>
+  </svg>
+        <span class="full">Print</span>
+      </button>
     </div>
   </div>
 </nav>
@@ -635,27 +644,15 @@
   <!-- HERO -->
   <header class="hero">
     <div>
-      <p class="eyebrow">Curriculum Vitae — Prepared for professional practice</p>
-      <h1>[Your Full Name]</h1>
-      <p class="role">IT Auditor (Government) · Former Software Developer</p>
+      <h1>Wayne Marr B. Lazam</h1>
+      <p class="role">IT Auditor · Web Developer · Mobile Developer · Tester Engineer</p>
       <div class="contact-row">
-        <span>✉ [email@example.com]</span>
-        <span>☎ [+63 900 000 0000]</span>
-        <span>📍 [City, Country]</span>
-        <span>in [linkedin.com/in/yourname]</span>
+        <span>✉ wayne.lazam@gmail.com</span>
+        <span>☎ +63 917 127 5390</span>
+        <span>📍 Quezon City, Metro Manila, Philippines</span>
+        <span>in linkedin.com/in/waynelazam</span>
       </div>
     </div>
-    <svg class="seal" viewBox="0 0 120 120" fill="none">
-      <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4"/>
-      <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1"/>
-      <path id="sealPath" d="M 60,14 A 46,46 0 1 1 59.9,14" fill="none"/>
-      <text font-family="IBM Plex Mono, monospace" font-size="7.4" letter-spacing="2.5" fill="currentColor">
-        <textPath href="#sealPath" startOffset="2">CERTIFIED · TRUE COPY · ON FILE ·</textPath>
-      </text>
-      <text x="60" y="55" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="currentColor">IT</text>
-      <text x="60" y="69" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="currentColor">AUDIT</text>
-      <text x="60" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1" fill="currentColor">EST. 20XX</text>
-    </svg>
   </header>
 
   <section class="block intro-block">
@@ -712,34 +709,157 @@
   <div class="stack">
 
     <section class="block">
-      <div class="block-head"><h2>Education</h2><span class="rule"></span></div>
-        <div class="stack-item">
-          <div class="t1">[Degree, e.g. BS Computer Science / IT] <span class="honor">Cum Laude</span></div>
-          <div class="t2">[University Name]</div>
-          <div class="t3">[20XX – 20XX]</div>
-        </div>
-        <div class="stack-item">
-          <div class="t1">[Additional degree, if any]</div>
-          <div class="t2">[Institution Name]</div>
-          <div class="t3">[20XX – 20XX]</div>
-        </div>
-      </section>
-
-      <section class="block">
         <div class="block-head"><h2>Certifications</h2><span class="rule"></span></div>
         <div class="stack-item">
-          <div class="t1">[Certification, e.g. CISA]</div>
-          <div class="t2">[ISACA / Issuing Body]</div>
-          <div class="t3">[Year]</div>
+          <div class="t1">Certified in Cybersecurity</div>
+          <div class="t2">International Information System Security Certification Consortium</div>
+          <div class="t3">Issued March 2025 · Expires March 2028</div>
         </div>
         <div class="stack-item">
-          <div class="t1">[Certification, e.g. CDPSE / ITIL]</div>
-          <div class="t2">[Issuing Body]</div>
-          <div class="t3">[Year]</div>
+          <div class="t1">Fundamental Information Technology Engineers (FE) Certification</div>
+          <div class="t2">Philippine National I.T. Standards, Inc</div>
+          <div class="t3">Issued Oct 2017</div>
+        </div>
+        <div class="stack-item">
+          <div class="t1">Japanese Language Proficiency Test N4</div>
+          <div class="t2">The Japan Foundation, Manila</div>
+          <div class="t3">Issued Aug 2017</div>
         </div>
       </section>
 
+    <section class="block" id="service">
+        <div class="block-head"><h2>Service Record</h2><span class="rule"></span></div>
+
+        <div class="ledger-entry">
+          <div class="ledger-date">
+            Oct 2019<br>— Present
+            <span class="dur">2 yr 11 mos</span>
+          </div>
+          <div class="ledger-body">
+            <div class="org-row">
+              <h3>Commission on Audit</h3>
+              <span class="tag sector-public">Government</span>
+              <span class="tag">Full-time</span>
+            </div>
+            <ul class="promo-list">
+              <li>
+                <div class="pos-row">State Auditor I <span class="yr">Oct 2025 – Present</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+              <li>
+                <div class="pos-row">Information Systems Analyst I <span class="yr">Oct 2019 –  Oct 2025</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ledger-entry">
+          <div class="ledger-date">
+            Oct 2021<br>— Nov 2022
+            <span class="dur">2 yr 11 mos</span>
+          </div>
+          <div class="ledger-body">
+            <div class="org-row">
+              <h3>Tagpros Education</h3>
+              <span class="tag sector-private">Private</span>
+              <span class="tag">Part-time</span>
+            </div>
+            <ul class="promo-list">
+              <li>
+                <div class="pos-row">Senior Developer II <span class="yr">Oct 2021 – Nov 2022</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ledger-entry">
+          <div class="ledger-date">
+            Jun 2019<br>— Oct 2019
+            <span class="dur">2 yr 11 mos</span>
+          </div>
+          <div class="ledger-body">
+            <div class="org-row">
+              <h3>Department of Public Works and Highways</h3>
+              <span class="tag sector-public">Government</span>
+              <span class="tag">Job Order</span>
+            </div>
+            <ul class="promo-list">
+              <li>
+                <div class="pos-row">Computer Programmer I <span class="yr">Jun 2019 – Oct 2019</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+            </ul>
+          </div>
+        </div>
+
+
+        <div class="ledger-entry">
+          <div class="ledger-date">
+            May 2016<br>— Mar 2019
+            <span class="dur">2 yr 11 mos</span>
+          </div>
+          <div class="ledger-body">
+            <div class="org-row">
+              <h3>AWS Philippines (Advanced World Systems, Inc. and Advanced World Solutions, Inc.)</h3>
+              <span class="tag sector-private">Private</span>
+              <span class="tag">Full-time</span>
+            </div>
+            <ul class="promo-list">
+              <li>
+                <div class="pos-row">Senior Assistant Research and Development Engineer <span class="yr">Jul 2018 – Mar 2019</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+              <li>
+                <div class="pos-row">Assistant Research and Development Engineer <span class="yr">Jun 2017 – Jul 2018</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+              <li>
+                <div class="pos-row">Research and Development Engineer <span class="yr">May 2016 – Jun 2017</span></div>
+                <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ledger-entry">
+          <div class="ledger-date">
+            Nov 2015<br>— Mar 2016
+            <span class="dur">5 mos</span>
+          </div>
+          <div class="ledger-body">
+            <div class="org-row">
+              <h3>Ateneo Information and Communication Technology Center</h3>
+              <span class="tag sector-private">Private</span>
+              <span class="tag">Internship</span>
+            </div>
+            <ul class="promo-list">
+              <li>
+                <div class="pos-row">Junior Web Developer <span class="yr">Nov 2015 – March 2016</span></div>
+                <p class="desc">Creates and designs any website required by the office. With the combination of both technical and artistic talent, associate should be able to produce a website that can cater the quality service of the office to better improve the marketing of its program offerings.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
       <section class="block">
+        <div class="block-head"><h2>Education</h2><span class="rule"></span></div>
+        <div class="stack-item">
+          <div class="t1">Master of Business Administration</div>
+          <div class="t2">Philippine Christian University</div>
+          <div class="t3">2025 – 2026</div>
+        </div>
+        <div class="stack-item">
+          <div class="t1">Bachelor of Science in Information Technology <span class="honor">Cum Laude</span></div>
+          <div class="t2">Ateneo de Naga University</div>
+          <div class="t3">2012 – 2016</div>
+        </div>
+      </section>
+
+      <!-- <section class="block">
         <div class="block-head"><h2>Trainings</h2><span class="rule"></span></div>
         <div class="stack-item">
           <div class="t1">[Training / Seminar Title]</div>
@@ -753,84 +873,7 @@
           <div class="t3">[Month Year]</div>
           <p class="desc">[Brief description of the training content and relevance.]</p>
         </div>
-      </section>
-
-    <section class="block" id="service">
-        <div class="block-head"><h2>Service Record</h2><span class="rule"></span></div>
-
-        <div class="ledger-entry">
-          <div class="ledger-date">
-            Jan 2022<br>— Present
-            <span class="dur">3 yrs 6 mos</span>
-          </div>
-          <div class="ledger-body">
-            <div class="org-row">
-              <h3>[Government Agency Name]</h3>
-              <span class="tag sector-public">Public Practice</span>
-              <span class="tag">Full-time</span>
-            </div>
-            <ul class="promo-list">
-              <li>
-                <div class="pos-row">Senior IT Auditor <span class="yr">2024 – Present</span></div>
-                <p class="desc">[Lead IT audits of agency systems, mentor junior auditors, and present findings to management. Add your real responsibilities.]</p>
-              </li>
-              <li>
-                <div class="pos-row">IT Auditor II <span class="yr">2023 – 2024</span></div>
-                <p class="desc">[Independently handled audit engagements covering access controls and change management.]</p>
-              </li>
-              <li>
-                <div class="pos-row">IT Auditor I <span class="yr">2022 – 2023</span></div>
-                <p class="desc">[Assisted senior auditors with testing, documentation, and evidence gathering.]</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="ledger-entry">
-          <div class="ledger-date">
-            Aug 2020<br>— Dec 2021
-            <span class="dur">1 yr 5 mos</span>
-          </div>
-          <div class="ledger-body">
-            <div class="org-row">
-              <h3>[Government Agency Name]</h3>
-              <span class="tag sector-public">Public Practice</span>
-              <span class="tag">Job Order</span>
-            </div>
-            <ul class="promo-list">
-              <li>
-                <div class="pos-row">IT Audit Associate (Job Order) <span class="yr">2020 – 2021</span></div>
-                <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="ledger-entry">
-          <div class="ledger-date">
-            Jun 2017<br>— Jul 2020
-            <span class="dur">3 yrs 2 mos</span>
-          </div>
-          <div class="ledger-body">
-            <div class="org-row">
-              <h3>[Private Company Name]</h3>
-              <span class="tag sector-private">Private</span>
-              <span class="tag">Full-time</span>
-            </div>
-            <ul class="promo-list">
-              <li>
-                <div class="pos-row">Senior Software Developer <span class="yr">2019 – 2020</span></div>
-                <p class="desc">[Led feature development and code reviews for [product/system]. Add scope, team size, or stack details.]</p>
-              </li>
-              <li>
-                <div class="pos-row">Software Developer <span class="yr">2017 – 2019</span></div>
-                <p class="desc">[Built and maintained [application/module]. Mention languages, frameworks, or notable contributions.]</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-      </section>
+      </section> -->
 
       <section class="block" id="projects">
         <div class="block-head"><h2>Project Experience</h2><span class="rule"></span></div>
@@ -839,19 +882,33 @@
           <div class="project-card">
             <div class="project-images">
               <div class="carousel-track">
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
+                <div class="img-placeholder"><img src="images/proj-lms1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-lms2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-lms3.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-lms4.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-lms5.webp"/></div>
               </div>
               <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
               <div class="carousel-dots"></div>
             </div>
             <div class="project-body">
-              <div class="t1">[Project Title, e.g. ERP Migration Audit]</div>
-              <div class="t2">[Client / Company] · [Year]</div>
-              <div class="role"><span class="label">Role</span>[Your role, e.g. Backend Developer / Team Lead] — [key tasks, e.g. built the reporting module, led database migration]</div>
-              <p>[One or two lines describing scope and outcome. Replace the placeholder squares above with real project photos.]</p>
+              <div class="t1">Learning Management System</div>
+              <div class="t2">Tagpros Education · 2021-2022</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>A flexible online learning platform designed to empower students with 24/7 access to courses, allowing self-paced learning for personalized education. Additionally, educators can apply to offer their own courses.</p>
+              <p> </br><div class="chips">
+                <span class="chip">React</span>
+                <span class="chip">React Redux</span>
+                <span class="chip">React Bootstrap</span>
+                <span class="chip">Express</span>
+                <span class="chip">NodeJS</span>
+                <span class="chip">Sequelize</span>
+                <span class="chip">Amazon RDS</span>
+                <span class="chip">Amazon S3</span>
+                <span class="chip">Amazon SQS</span>
+                <span class="chip">Amazon Serverless Framework</span>
+                <span class="chip">CICD</span> </div></p>
             </div>
           </div>
 
@@ -905,22 +962,15 @@
       </section>
 
       <section class="block" id="audit-experience">
-        <div class="block-head"><h2>Audit Experience</h2><span class="rule"></span></div>
+        <div class="block-head"><h2>IT Audit Experience</h2><span class="rule"></span></div>
 
         <div class="audit-entry">
           <div class="audit-head">
-            <h3>[Agency / Company Name]</h3>
+            <h3>Procurement Service - Department of Budget and Management</h3>
             <span class="tag sector-public">Government</span>
             <span class="audit-year">[Year]</span>
           </div>
           <ul class="system-list">
-            <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name, e.g. Payroll System]</div>
-              <div class="chips">
-                <span class="chip">IT General Controls</span>
-                <span class="chip">System Access &amp; User Management</span>
-              </div>
-            </li>
             <li class="system-item">
               <div class="system-name"><span class="label">System</span>[System / Application Name, e.g. Procurement System]</div>
               <div class="chips">
@@ -933,39 +983,16 @@
 
         <div class="audit-entry">
           <div class="audit-head">
-            <h3>[Agency / Company Name]</h3>
-            <span class="tag sector-private">Private</span>
-            <span class="audit-year">[Year]</span>
-          </div>
-          <ul class="system-list">
-            <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name]</div>
-              <div class="chips">
-                <span class="chip">Application Controls</span>
-                <span class="chip">Change Management / SDLC</span>
-              </div>
-            </li>
-            <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name]</div>
-              <div class="chips">
-                <span class="chip">Database &amp; Data Integrity</span>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="audit-entry">
-          <div class="audit-head">
-            <h3>[Agency / Company Name]</h3>
+            <h3>Provincial Government of Tarlac</h3>
             <span class="tag sector-public">Government</span>
-            <span class="audit-year">[Year]</span>
+            <span class="audit-year">2024</span>
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name]</div>
+              <div class="system-name"><span class="label">Property Assessment and Tax Administration System</span></div>
               <div class="chips">
-                <span class="chip">Network &amp; Cybersecurity</span>
-                <span class="chip">Data Backup &amp; Recovery</span>
+                <span class="chip">Database and Server Management</span>
+                <span class="chip">Application Security</span>
               </div>
             </li>
           </ul>
@@ -973,16 +1000,80 @@
 
         <div class="audit-entry">
           <div class="audit-head">
-            <h3>[Agency / Company Name]</h3>
-            <span class="tag sector-private">Private</span>
-            <span class="audit-year">[Year]</span>
+            <h3>Department of Foreign Affairs</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2024</span>
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name]</div>
+              <div class="system-name"><span class="label">Data Capturing Machine</span></div>
               <div class="chips">
-                <span class="chip">Database &amp; Data Integrity</span>
-                <span class="chip">Procurement of IT Systems</span>
+                <span class="chip">Application Security</span>
+              </div>
+            </li>
+            <li class="system-item">
+              <div class="system-name"><span class="label">Online Appointment System</span></div>
+              <div class="chips">
+                <span class="chip">Application Security</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="audit-entry">
+          <div class="audit-head">
+            <h3>Court of Appeals</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2023</span>
+          </div>
+          <ul class="system-list">
+            <li class="system-item">
+              <div class="system-name"><span class="label">Official Receipt Information System</span></div>
+              <div class="chips">
+                <span class="chip">Logical Access Management</span>
+                <span class="chip">Network Management</span>
+                <span class="chip">Application Security</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="audit-entry">
+          <div class="audit-head">
+            <h3>Department of Trade and Industry</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2022</span>
+          </div>
+          <ul class="system-list">
+            <li class="system-item">
+              <div class="system-name"><span class="label">Business Name Registration System</span></div>
+              <div class="chips">
+                <span class="chip">Logical Access Management</span>
+                <span class="chip">Application Security Controls</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="audit-entry">
+          <div class="audit-head">
+            <h3>Philippine National Police</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2021</span>
+          </div>
+          <ul class="system-list">
+            <li class="system-item">
+              <div class="system-name"><span class="label">Pension and Deduction Loan Information System</span></div>
+              <div class="chips">
+                <span class="chip">Logical Access Management</span>
+                <span class="chip">Application Security Controls</span>
+              </div>
+            </li>
+            <li class="system-item">
+              <div class="system-name"><span class="label">License to Own and Posses Firearm Online Licensing System</span></div>
+              <div class="chips">
+                <span class="chip">Logical Access Management</span>
+                <span class="chip">Application Security Controls</span>
               </div>
             </li>
           </ul>
@@ -993,8 +1084,10 @@
   </div>
 
   <footer>
-    <span>[Your Name] · Curriculum Vitae · Updated [Month Year]</span>
-    <span>References available upon request</span>
+    <span>Wayne Marr B. Lazam</span>
+    <span>Curriculum Vitae</span>
+    <span>Updated July 2026</span>
+    <!-- <span>References available upon request</span> -->
   </footer>
 
 </div>
@@ -1349,7 +1442,7 @@ function generateAndDownloadPDF() {
   // ================= AUDIT EXPERIENCE =================
   var auditSection = document.getElementById('audit-experience');
   if (auditSection) {
-    heading('Audit Experience');
+    heading('IT Audit Experience');
     auditSection.querySelectorAll('.audit-entry').forEach(function (entry) {
       ensure(50);
       var org = textOf(entry.querySelector('.audit-head h3'));
@@ -1423,6 +1516,10 @@ function generateAndDownloadPDF() {
   document.body.removeChild(a);
   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
 }
+
+document.getElementById('printBtn').addEventListener('click', () => {
+    window.print();
+  });
 </script>
 </body>
 </html>
