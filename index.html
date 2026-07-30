@@ -355,15 +355,15 @@
   .promo-list:has(> li:only-child) {
     border-left: none;
   }
-  .promo-list li {
+  .promo-list > li {
     position: relative;
     padding: 6px 0 10px 18px;
     font-size: 15.5px;
     color: var(--ink);
   }
-  .promo-list li:only-child { padding-left: 0; }
-  .promo-list li:last-child { padding-bottom: 3px; }
-  .promo-list li::before {
+  .promo-list > li:only-child { padding-left: 0; }
+  .promo-list > li:last-child { padding-bottom: 3px; }
+  .promo-list > li::before {
     content: '';
     position: absolute;
     left: -5px; top: 13px;
@@ -372,9 +372,9 @@
     background: var(--surface);
     border: 2px solid var(--brass);
   }
-  .promo-list li:only-child::before { display: none; }
-  .promo-list li .pos-row { font-weight: 600; }
-  .promo-list li .yr {
+  .promo-list > li:only-child::before { display: none; }
+  .promo-list > li > .pos-row { font-weight: 600; }
+  .promo-list > li > .pos-row .yr {
     color: var(--muted);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 13px;
@@ -387,6 +387,31 @@
     font-size: 14.5px;
     font-weight: 400;
     line-height: 1.5;
+  }
+
+  .accomplishments {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .accomplishments li {
+    position: relative;
+    padding-left: 17px;
+    margin-bottom: 5px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .accomplishments li:last-child { margin-bottom: 0; }
+  .accomplishments li::before {
+    content: '\276F';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--brass);
+    font-weight: 700;
   }
 
   /* intro (summary + skills, first section after hero) */
@@ -426,15 +451,16 @@
     flex: 0 0 100%;
     scroll-snap-align: start;
     aspect-ratio: 16 / 10;
-    /* background:
-      repeating-linear-gradient(135deg, var(--chip-bg), var(--chip-bg) 8px, transparent 8px, transparent 16px); */
     background-color: var(--surface-raised);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--muted);
   }
+  .img-placeholder svg { width: 22px; height: 22px; opacity: 0.6; }
   .img-placeholder img { width: 100%; height: 100%; opacity: 0.6; }
+  .img-placeholder .mobile { width: 200px; height: 100%; opacity: 0.6; }
+
   .carousel-arrow {
     position: absolute;
     top: 50%;
@@ -494,6 +520,20 @@
     text-transform: uppercase;
     color: var(--brass);
     margin-right: 8px;
+  }
+  .project-body .tech-stack {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .project-body .tech-stack .label {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 7px;
   }
 
   /* audit experience */
@@ -622,19 +662,20 @@
         <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
       </button>
+      <button class="btn btn-primary" id="printBtn">
+         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2.5" width="10" height="5.5"></rect>
+          <rect x="3" y="8" width="18" height="8.5" rx="1"></rect>
+          <rect x="6.5" y="14.5" width="11" height="7"></rect>
+          <circle cx="17.5" cy="11.5" r="0.5" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span class="full">Print</span>
+      </button>
       <button class="btn btn-primary" id="downloadBtn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
         <span class="full">Download PDF</span>
       </button>
-      <button class="btn btn-primary" id="printBtn">
-         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <rect x="7" y="2.5" width="10" height="5.5"></rect>
-    <rect x="3" y="8" width="18" height="8.5" rx="1"></rect>
-    <rect x="6.5" y="14.5" width="11" height="7"></rect>
-    <circle cx="17.5" cy="11.5" r="0.5" fill="currentColor" stroke="none"></circle>
-  </svg>
-        <span class="full">Print</span>
-      </button>
+      
     </div>
   </div>
 </nav>
@@ -731,9 +772,9 @@
         <div class="block-head"><h2>Service Record</h2><span class="rule"></span></div>
 
         <div class="ledger-entry">
-          <div class="ledger-date">
+          <div class="ledger-date" data-start="2019-10" data-end="present">
             Oct 2019<br>— Present
-            <span class="dur">2 yr 11 mos</span>
+            <span class="dur"></span>
           </div>
           <div class="ledger-body">
             <div class="org-row">
@@ -749,19 +790,26 @@
               <li>
                 <div class="pos-row">Information Systems Analyst I <span class="yr">Oct 2019 –  Oct 2025</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Specialized in logical access management and application security auditing, ensuring data integrity and system protection.</li>
+                  <li>Streamlined audits with templates, reducing document prep time by 50% (from 8 hours to 4 hours) and enhancing efficiency.</li>
+                  <li>Engineered an efficient inventory system to store agency profiles, drastically improving data retrieval time and enabling faster decision-making.</li>
+                  <li>Automated application testing, slashing audit time by 76% (one month to one week), improving information gathering.</li>
+                  <li>Conducted comprehensive functional and security testing on the MIKA-EL Electronic Document Portal for enhanced system performance.</li>
+                </ul>
               </li>
             </ul>
           </div>
         </div>
 
         <div class="ledger-entry">
-          <div class="ledger-date">
+          <div class="ledger-date" data-start="2021-10" data-end="2022-11">
             Oct 2021<br>— Nov 2022
-            <span class="dur">2 yr 11 mos</span>
+            <span class="dur"></span>
           </div>
           <div class="ledger-body">
             <div class="org-row">
-              <h3>Tagpros Education</h3>
+              <h3>Tagpros Education Inc.</h3>
               <span class="tag sector-private">Private</span>
               <span class="tag">Part-time</span>
             </div>
@@ -769,15 +817,23 @@
               <li>
                 <div class="pos-row">Senior Developer II <span class="yr">Oct 2021 – Nov 2022</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Orchestrated the development of critical web application features and resolution of issues, ensuring timely project delivery and high-quality software.</li>
+                  <li>Improved code quality through proactive, in-depth reviews, promoting best practices, and ensuring codebase integrity.</li>
+                  <li>Delivered transparent progress reports to senior management, showcasing advancements and achievements aligned with goals.</li>
+                  <li>Mentored and provided guidance to new team members and trainees, facilitating their rapid integration and skill development.</li>
+                  <li>Created and updated training materials, streamlining knowledge transfer and onboarding processes for the team.</li>
+                  <li>Managed 5-member mobile app team, ensuring early project requirement fulfillment, showcasing leadership and management skills.</li>
+                  </ul>
               </li>
             </ul>
           </div>
         </div>
 
         <div class="ledger-entry">
-          <div class="ledger-date">
+          <div class="ledger-date" data-start="2019-06" data-end="2019-10">
             Jun 2019<br>— Oct 2019
-            <span class="dur">2 yr 11 mos</span>
+            <span class="dur"></span>
           </div>
           <div class="ledger-body">
             <div class="org-row">
@@ -789,6 +845,11 @@
               <li>
                 <div class="pos-row">Computer Programmer I <span class="yr">Jun 2019 – Oct 2019</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Produced comprehensive documentation and diagrams for developed applications, improving knowledge transfer and maintenance.</li>
+                <li>Improved user interface and functionality, suggesting best practice-based enhancements, leading to a more user-friendly application.</li>
+                <li>Proposed process enhancements based on best practices, contributing to a more efficient workflow.</li>
+                  </ul>
               </li>
             </ul>
           </div>
@@ -796,9 +857,9 @@
 
 
         <div class="ledger-entry">
-          <div class="ledger-date">
+          <div class="ledger-date" data-start="2016-05" data-end="2019-03">
             May 2016<br>— Mar 2019
-            <span class="dur">2 yr 11 mos</span>
+            <span class="dur"></span>
           </div>
           <div class="ledger-body">
             <div class="org-row">
@@ -810,23 +871,42 @@
               <li>
                 <div class="pos-row">Senior Assistant Research and Development Engineer <span class="yr">Jul 2018 – Mar 2019</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Guided the team in creating the application based on project requirements, ensuring successful delivery.</li>
+                  <li>Generated comprehensive documentation and diagrams, enabling efficient project understanding and future development.</li>
+                  <li>Revised training materials, expediting onboarding and knowledge transfer.</li>
+                  <li>Mentored and transferred skills to new team members, fostering their professional growth and contributing to a cohesive team.</li>
+                  <li>Led infrastructure and mobile app development, ensuring seamless coordination and delivery.</li>
+                  <li>Engineered cross-platform Ionic plugin to integrate client's proprietary device for seamless hotel check-ins.</li>
+                  <li>Successfully integrated feature-rich notifications in Ionic, enhancing user engagement and interaction.</li>
+                </ul>
               </li>
               <li>
                 <div class="pos-row">Assistant Research and Development Engineer <span class="yr">Jun 2017 – Jul 2018</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Integrated mobile app with Paypal, enabling seamless payment processing for users.</li>
+                  <li>Played a pivotal role in feature development, bug resolution, and UI enhancements, contributing to a more robust application.</li>
+                </ul>
               </li>
               <li>
                 <div class="pos-row">Research and Development Engineer <span class="yr">May 2016 – Jun 2017</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
+                 <ul class="accomplishments">
+                  <li>Led the team in transitioning to a new user interface, resulting in a modern and user-friendly application which enhanced the user experience.</li>
+                  <li>Assisted in bug resolution and conducted unit testing, ensuring the application's reliability.</li>
+                  <li>Provided valuable support in feature development, bug fixes, and UI design, contributing to a more functional product.</li>
+                  <li>Updated training materials and references for interns, facilitating their onboarding and development.</li>
+                </ul>
               </li>
             </ul>
           </div>
         </div>
 
         <div class="ledger-entry">
-          <div class="ledger-date">
+          <div class="ledger-date" data-start="2015-11" data-end="2016-03">
             Nov 2015<br>— Mar 2016
-            <span class="dur">5 mos</span>
+            <span class="dur"></span>
           </div>
           <div class="ledger-body">
             <div class="org-row">
@@ -894,10 +974,12 @@
             </div>
             <div class="project-body">
               <div class="t1">Learning Management System</div>
-              <div class="t2">Tagpros Education · 2021-2022</div>
+              <div class="t2">Tagpros Education, Inc · 2021-2022</div>
               <div class="role"><span class="label">Role</span>Fullstack Developer</div>
               <p>A flexible online learning platform designed to empower students with 24/7 access to courses, allowing self-paced learning for personalized education. Additionally, educators can apply to offer their own courses.</p>
-              <p> </br><div class="chips">
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
                 <span class="chip">React</span>
                 <span class="chip">React Redux</span>
                 <span class="chip">React Bootstrap</span>
@@ -908,53 +990,304 @@
                 <span class="chip">Amazon S3</span>
                 <span class="chip">Amazon SQS</span>
                 <span class="chip">Amazon Serverless Framework</span>
-                <span class="chip">CICD</span> </div></p>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-images single">
-              <div class="carousel-track">
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
-              </div>
-            </div>
-            <div class="project-body">
-              <div class="t1">[Project Title]</div>
-              <div class="t2">[Client / Company] · [Year]</div>
-              <div class="role"><span class="label">Role</span>[Your role] — [key tasks handled]</div>
-              <p>[Short description of the engagement, methodology used, and results delivered.]</p>
+                <span class="chip">CICD</span> </div>
+                </div>
             </div>
           </div>
 
           <div class="project-card">
             <div class="project-images">
               <div class="carousel-track">
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
+                <div class="img-placeholder"><img src="images/proj-iis1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis3.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis4.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis5.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis6.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-iis7.webp"/></div>
               </div>
               <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
               <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
               <div class="carousel-dots"></div>
             </div>
             <div class="project-body">
-              <div class="t1">[Personal Project, e.g. Budget Tracker App]</div>
-              <div class="t2">Personal Project · [Year]</div>
-              <div class="role"><span class="label">Role</span>[Your role, e.g. Sole Developer] — [key tasks, e.g. designed the schema, built the UI]</div>
-              <p>[Describe what you built and why — personal projects show initiative outside formal engagements.]</p>
+              <div class="t1">Inventory of Information Systems</div>
+              <div class="t2">Commission on Audit · 2020</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>An inventory management system meticulously designed to effectively centralize and proficiently manage agency profiles alongside their associated systems.</p>
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Angular 9</span>
+                <span class="chip">Bootstrap</span>
+                <span class="chip">Express</span>
+                <span class="chip">NodeJS</span>
+                <span class="chip">Sequelize</span>
+                </div></div>
             </div>
           </div>
 
           <div class="project-card">
-            <div class="project-images single">
+            <div class="project-images">
               <div class="carousel-track">
-                <div class="img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg></div>
+                <div class="img-placeholder"><img src="images/pcb1.webp"/></div>
+                <div class="img-placeholder"><img src="images/pcb2.webp"/></div>
+                <div class="img-placeholder"><img src="images/pcb3.webp"/></div>
+                <div class="img-placeholder"><img src="images/pcb4.webp"/></div>
+                <div class="img-placeholder"><img src="images/pcb5.webp"/></div>
+                <div class="img-placeholder"><img src="images/pcb6.webp"/></div>
               </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
             </div>
             <div class="project-body">
-              <div class="t1">[Project Title]</div>
-              <div class="t2">[Client / Company] · [Year]</div>
-              <div class="role"><span class="label">Role</span>[Your role] — [key tasks handled]</div>
-              <p>[Short description. Add or remove project cards freely — the grid re-flows automatically.]</p>
+              <div class="t1">PCB CSS Reviewer</div>
+              <div class="t2">Freelance Project · 2020</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>An application that will serve as a reviewer and a simulator on Computer servicing service.</p>
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Angular 9</span>
+                <span class="chip">Bootstrap</span>
+                <span class="chip">Express</span>
+                <span class="chip">NodeJS</span>
+                <span class="chip">Sequelize</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img src="images/proj-hotel1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-hotel2.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Travel and Accommodation Booking Platform</div>
+              <div class="t2">Advanced World Solutions, Inc · 2016</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>A prominent online travel and accommodation booking platform, offering a comprehensive array of travel services and options to facilitate seamless trip planning.</p>
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Spring MVC</span>
+                <span class="chip">Java</span>
+                <span class="chip">Javascript</span>
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                <span class="chip">Oracle</span>
+                <span class="chip">Ant</span>
+                <span class="chip">Eclipse</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img src="images/proj-judge1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge3.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge4.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge5.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge6.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-judge7.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">UniCriJS Web</div>
+              <div class="t2">Capstone Project · 2016</div>
+              <div class="role"><span class="label">Role</span>Front-End Developer</div>
+              <p>An application which is built to solve the prevailing manual tabulation or manual computation of scores in a competition
+                  or in an event (singing, dancing, beauty pageant, etc.). Its core purpose is to make the life of
+                  the event organizers, our target client, easy. It reduces the use of towering paperwork that might
+                  compromise the integrity of the data inputted and the corresponding results. With so much textual
+                  information to enter, entering of data can inevitably make mistakes that can have big and sometimes
+                  disproportionate consequence.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">PHP</span>
+                <span class="chip">Apache</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">Bootstrap</span>
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilelms1.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilelms2.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilelms3.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilelms4.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilelms5.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Learning Management System Mobile</div>
+              <div class="t2">Tagpros Education, Inc · 2022</div>
+              <div class="role"><span class="label">Role</span>Mobile Developer</div>
+              <p>A flexible online learning platform designed to empower students with 24/7 access to courses, allowing self-paced learning for personalized education. Additionally, educators can apply to offer their own courses.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Angular</span>
+                <span class="chip">Ionic 6</span>
+                <span class="chip">Gitlab</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel1.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel2.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel3.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel4.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel5.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel6.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilehotel7.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Mobile Application for Hotels</div>
+              <div class="t2">Advanced World Solutions, Inc · 2018-2019</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>An intuitive mobile application designed for users to effortlessly make hotel reservations and secure accommodations, ensuring a convenient and hassle-free travel experience.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Ionic 1</span>
+                <span class="chip">Angular</span>
+                <span class="chip">MySQL</span>
+                <span class="chip">Bootstrap</span>
+                <span class="chip">HTML</span>
+                <span class="chip">CSS</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp1.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp2.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp3.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp4.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp5.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp6.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-hosp7.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Mobile Application for Homecare</div>
+              <div class="t2">Advanced World Solutions, Inc · 2017-2018</div>
+              <div class="role"><span class="label">Role</span>Mobile Developer</div>
+              <p>A 24/7 staffing solution that connects healthcare facilities and professionals, home-based patients, and staffing agencies that need top-notch nurses and caregivers.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Ionic 1</span>
+                <span class="chip">Angular</span>
+                <span class="chip">Angular Material</span>
+                <span class="chip">NodeJS</span>
+                <span class="chip">Loopback NodeJS Framework</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">Paypal</span>
+                <span class="chip">Braintree</span>
+                <span class="chip">Amazon EC2</span>
+                <span class="chip">Amazon S3</span>
+                <span class="chip">NodeMailer</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobileprinter1.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobileprinter2.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobileprinter3.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobileprinter4.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Android Application for Printers</div>
+              <div class="t2">Advanced World Solutions, Inc · 2016-2017</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>An intuitive mobile application designed for users to effortlessly make hotel reservations and secure accommodations, ensuring a convenient and hassle-free travel experience.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Android Native</span>
+                <span class="chip">Java</span>
+                <span class="chip">Gitlab</span>
+                <span class="chip">Android Studio</span>
+                </div></div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge1.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge2.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge3.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge4.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge5.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge6.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge7.webp"/></div>
+                <div class="img-placeholder"><img class="mobile" src="images/proj-mobilejudge8.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Android Application for Printers</div>
+              <div class="t2">Capstone Project · 2016</div>
+              <div class="role"><span class="label">Role</span>Fullstack Developer</div>
+              <p>An application which is built to solve the prevailing manual tabulation or manual computation of scores in a competition
+                  or in an event (singing, dancing, beauty pageant, etc.). Its core purpose is to make the life of
+                  the event organizers, our target client, easy. It reduces the use of towering paperwork that might
+                  compromise the integrity of the data inputted and the corresponding results. With so much textual
+                  information to enter, entering of data can inevitably make mistakes that can have big and sometimes
+                  disproportionate consequence.</p>
+                  <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Android Native</span>
+                <span class="chip">Java</span>
+                <span class="chip">Gitlab</span>
+                <span class="chip">Android Studio</span>
+                </div></div>
             </div>
           </div>
 
@@ -966,16 +1299,51 @@
 
         <div class="audit-entry">
           <div class="audit-head">
-            <h3>Procurement Service - Department of Budget and Management</h3>
+            <h3>Philippine Contractors Accreditation Board</h3>
             <span class="tag sector-public">Government</span>
-            <span class="audit-year">[Year]</span>
+            <span class="audit-year">2025</span>
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">System</span>[System / Application Name, e.g. Procurement System]</div>
+              <div class="system-name"><span class="label">System</span>Online Licensing Portal</div>
               <div class="chips">
-                <span class="chip">Procurement of IT Systems</span>
-                <span class="chip">Change Management / SDLC</span>
+                <span class="chip">Application Security</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="audit-entry">
+          <div class="audit-head">
+            <h3>Social Security System</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2025</span>
+          </div>
+          <ul class="system-list">
+            <li class="system-item">
+              <div class="system-name"><span class="label">System</span>Enhanced Loan Management System</div>
+              <div class="chips">
+                <span class="chip">Application Input Controls</span>
+                <span class="chip">Application Processing Controls</span>
+                <span class="chip">Application Output Controls</span>
+                <span class="chip">Application Security</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="audit-entry">
+          <div class="audit-head">
+            <h3>Procurement Service - Department of Budget and Management</h3>
+            <span class="tag sector-public">Government</span>
+            <span class="audit-year">2024</span>
+          </div>
+          <ul class="system-list">
+            <li class="system-item">
+              <div class="system-name"><span class="label">System</span>Modernized Philippine Government Electronic Procurement System</div>
+              <div class="chips">
+                <span class="chip">Application Input Controls</span>
+                <span class="chip">Application Security</span>
               </div>
             </li>
           </ul>
@@ -989,7 +1357,7 @@
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">Property Assessment and Tax Administration System</span></div>
+              <div class="system-name"><span class="label">System</span>Property Assessment and Tax Administration System</div>
               <div class="chips">
                 <span class="chip">Database and Server Management</span>
                 <span class="chip">Application Security</span>
@@ -1006,13 +1374,13 @@
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">Data Capturing Machine</span></div>
+              <div class="system-name"><span class="label">System</span>Data Capturing Machine</div>
               <div class="chips">
                 <span class="chip">Application Security</span>
               </div>
             </li>
             <li class="system-item">
-              <div class="system-name"><span class="label">Online Appointment System</span></div>
+              <div class="system-name"><span class="label">System</span>Online Appointment System</div>
               <div class="chips">
                 <span class="chip">Application Security</span>
               </div>
@@ -1028,7 +1396,7 @@
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">Official Receipt Information System</span></div>
+              <div class="system-name"><span class="label">System</span>Official Receipt Information System</div>
               <div class="chips">
                 <span class="chip">Logical Access Management</span>
                 <span class="chip">Network Management</span>
@@ -1046,7 +1414,7 @@
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">Business Name Registration System</span></div>
+              <div class="system-name"><span class="label">System</span>Business Name Registration System</div>
               <div class="chips">
                 <span class="chip">Logical Access Management</span>
                 <span class="chip">Application Security Controls</span>
@@ -1063,14 +1431,14 @@
           </div>
           <ul class="system-list">
             <li class="system-item">
-              <div class="system-name"><span class="label">Pension and Deduction Loan Information System</span></div>
+              <div class="system-name"><span class="label">System</span>Pension and Deduction Loan Information System</div>
               <div class="chips">
                 <span class="chip">Logical Access Management</span>
                 <span class="chip">Application Security Controls</span>
               </div>
             </li>
             <li class="system-item">
-              <div class="system-name"><span class="label">License to Own and Posses Firearm Online Licensing System</span></div>
+              <div class="system-name"><span class="label">System</span>License to Own and Posses Firearm Online Licensing System</div>
               <div class="chips">
                 <span class="chip">Logical Access Management</span>
                 <span class="chip">Application Security Controls</span>
@@ -1116,6 +1484,44 @@
   document.getElementById('downloadBtn').addEventListener('click', () => {
     generateAndDownloadPDF();
   });
+
+    // ---- Duration calculator ----
+    // Accepts a start Date and an end Date (defaults to today if omitted/null,
+    // e.g. for "Present" entries) and returns a string like "3 yrs 6 mos".
+    // Automatically stays correct over time since "Present" always resolves
+    // to the current date at page-load time.
+    function formatDuration(startDate, endDate) {
+      const end = endDate || new Date();
+      let years = end.getFullYear() - startDate.getFullYear();
+      let months = end.getMonth() - startDate.getMonth();
+      if (months < 0) { years -= 1; months += 12; }
+      if (end.getDate() < startDate.getDate() && months > 0) { months -= 1; }
+      else if (end.getDate() < startDate.getDate() && months === 0 && years > 0) { years -= 1; months = 11; }
+  
+      const yrLabel = years === 1 ? 'yr' : 'yrs';
+      const moLabel = months === 1 ? 'mo' : 'mos';
+      const parts = [];
+      if (years > 0) parts.push(`${years} ${yrLabel}`);
+      if (months > 0 || years === 0) parts.push(`${months} ${moLabel}`);
+      return parts.join(' ');
+    }
+  
+    // Parses a "YYYY-MM" string (or "present") into a Date.
+    function parseYearMonth(str) {
+      if (!str || str.trim().toLowerCase() === 'present') return new Date();
+      const [y, m] = str.split('-').map(Number);
+      return new Date(y, (m || 1) - 1, 1);
+    }
+  
+    // Reads data-start / data-end off each .ledger-date element and fills in
+    // its .dur span automatically — e.g. data-start="2022-01" data-end="present".
+    document.querySelectorAll('.ledger-date[data-start]').forEach((el) => {
+      const durEl = el.querySelector('.dur');
+      if (!durEl) return;
+      const start = parseYearMonth(el.dataset.start);
+      const end = el.dataset.end ? parseYearMonth(el.dataset.end) : new Date();
+      durEl.textContent = formatDuration(start, end);
+    });
 
   // Carousel init — one per .project-images block
   document.querySelectorAll('.project-images').forEach((wrap) => {
