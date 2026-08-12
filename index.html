@@ -457,9 +457,9 @@
     justify-content: center;
     color: var(--muted);
   }
-  .img-placeholder svg { width: 22px; height: 22px; opacity: 0.6; }
-  .img-placeholder img { width: 100%; height: 100%; opacity: 0.6; }
-  .img-placeholder .mobile { width: 200px; height: 100%; opacity: 0.6; }
+  .img-placeholder svg { width: 22px; height: 22px; opacity: 0.9; }
+  .img-placeholder img { width: 100%; height: auto; opacity: 0.9; }
+  .img-placeholder .mobile { width: 200px; height: auto; opacity: 0.9; }
 
   .carousel-arrow {
     position: absolute;
@@ -686,7 +686,7 @@
   <header class="hero">
     <div>
       <h1>Wayne Marr B. Lazam</h1>
-      <p class="role">IT Auditor · Web Developer · Mobile Developer · Tester Engineer</p>
+      <p class="role">IT Auditor · Tester Engineer · Developer</p>
       <div class="contact-row">
         <span>✉ wayne.lazam@gmail.com</span>
         <span>☎ +63 917 127 5390</span>
@@ -701,19 +701,27 @@
       <div class="intro-summary">
         <div class="block-head"><h2>Summary</h2><span class="rule"></span></div>
         <div class="summary">
-          <p>[Two to three sentences: e.g. "IT Auditor in the government sector with a background in private-sector software development. Brings a developer's understanding of systems to audits of application controls, cybersecurity, and data integrity." Adjust to your actual years of experience and current agency.]</p>
+          <p>Technology and IT Audit professional with extensive experience in IT assurance, technology risk, information security, and software development. Combines hands-on technical expertise with AI and automation to assess technology risks, evaluate controls, improve audit procedures, and develop technology-driven solutions.</p>
         </div>
       </div>
       <div class="intro-skills">
-        <div class="block-head"><h2>Key Skills</h2><span class="rule"></span></div>
+        <div class="block-head"><h2>IT Audit, Risk & Technology Competencies</h2><span class="rule"></span></div>
         <div class="skill-group">
           <h4>IT Audit</h4>
           <div class="chips">
-            <span class="chip">IT General Controls</span>
+            <span class="chip">Information Technology General Controls</span>
             <span class="chip">Application Controls</span>
-            <span class="chip">Cybersecurity Review</span>
-            <span class="chip">Data Integrity Testing</span>
-            <span class="chip">Risk-Based Auditing</span>
+            <span class="chip">Control Testing</span>
+            <span class="chip">Audit Planning</span>
+            <span class="chip">Risk Assessment</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Governance & Risk</h4>
+          <div class="chips">
+            <span class="chip">IT Governance</span>
+            <span class="chip">IT Risk Management</span>
+            <span class="chip">Segregation of Duties</span>
           </div>
         </div>
         <div class="skill-group">
@@ -740,6 +748,56 @@
           <div class="chips">
             <span class="chip">COBIT</span>
             <span class="chip">ISO 27001</span>
+            <span class="chip">OWASP ASVS</span>
+            <span class="chip">COA / Government Audit Rules</span>
+          </div>
+        </div>
+      </div>
+      <div class="intro-skills">
+        <div class="block-head"><h2>Technology Stack</h2><span class="rule"></span></div>
+        <div class="skill-group">
+          <h4>IT Audit</h4>
+          <div class="chips">
+            <span class="chip">Information Technology General Controls</span>
+            <span class="chip">Application Controls</span>
+            <span class="chip">Control Testing</span>
+            <span class="chip">Audit Planning</span>
+            <span class="chip">Risk Assessment</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Governance & Risk</h4>
+          <div class="chips">
+            <span class="chip">IT Governance</span>
+            <span class="chip">IT Risk Management</span>
+            <span class="chip">Segregation of Duties</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Software Development</h4>
+          <div class="chips">
+            <span class="chip">[Language, e.g. Java]</span>
+            <span class="chip">[Language, e.g. Python]</span>
+            <span class="chip">SQL / Databases</span>
+            <span class="chip">System Design</span>
+            <span class="chip">SDLC</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Tools</h4>
+          <div class="chips">
+            <span class="chip">ACL / IDEA</span>
+            <span class="chip">Excel / Power BI</span>
+            <span class="chip">SQL Server</span>
+            <span class="chip">Git</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Standards</h4>
+          <div class="chips">
+            <span class="chip">COBIT</span>
+            <span class="chip">ISO 27001</span>
+            <span class="chip">OWASP ASVS</span>
             <span class="chip">COA / Government Audit Rules</span>
           </div>
         </div>
@@ -963,8 +1021,8 @@
             <div class="project-images">
               <div class="carousel-track">
                 <div class="img-placeholder"><img src="images/proj-lms1.webp"/></div>
-                <div class="img-placeholder"><img src="images/proj-lms2.webp"/></div>
-                <div class="img-placeholder"><img src="images/proj-lms3.webp"/></div>
+                <!-- <div class="img-placeholder"><img src="images/proj-lms2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-lms3.webp"/></div> -->
                 <div class="img-placeholder"><img src="images/proj-lms4.webp"/></div>
                 <div class="img-placeholder"><img src="images/proj-lms5.webp"/></div>
               </div>
@@ -1719,6 +1777,7 @@ function generateAndDownloadPDF() {
     clone.childNodes.forEach(function (n) {
       if (n.nodeType === 3) out += n.textContent;
       else if (n.tagName === 'BR') out += ' ';
+      else if (n.classList && n.classList.contains('honor')) out += ' | ' + n.textContent + ' ';
       else out += n.textContent + ' ';
     });
     return sanitize(out);
@@ -1765,17 +1824,31 @@ function generateAndDownloadPDF() {
   }
 
   // ================= KEY SKILLS =================
-  var skillGroups = document.querySelectorAll('.intro-skills .skill-group');
-  if (skillGroups.length) {
-    heading('Key Skills');
-    skillGroups.forEach(function (g) {
-      var label = textOf(g.querySelector('h4'));
-      var chips = chipList(g);
-      if (label) line1(label, { font: 'F2', size: 9.5, color: BRASS, gap: 12 });
-      if (chips) paragraph(chips, { size: 10, lineGap: 13, gapAfter: 6 });
+  // var skillGroups = document.querySelectorAll('.intro-skills .skill-group');
+  // if (skillGroups.length) {
+  //   heading('IT Audit, Risk & Technology Competencies');
+  //   skillGroups.forEach(function (g) {
+  //     var label = textOf(g.querySelector('h4'));
+  //     var chips = chipList(g);
+  //     if (label) line1(label, { font: 'F2', size: 9.5, color: BRASS, gap: 12 });
+  //     if (chips) paragraph(chips, { size: 10, lineGap: 13, gapAfter: 6 });
+  //   });
+  //   y -= 6;
+  // }
+
+  document.querySelectorAll('.intro-skills').forEach(function (panel) {
+      var panelHeading = textOf(panel.querySelector('.block-head h2'));
+      var groups = panel.querySelectorAll('.skill-group');
+      if (!groups.length) return;
+      if (panelHeading) heading(panelHeading);
+      groups.forEach(function (g) {
+        var label = textOf(g.querySelector('h4'));
+        var chips = chipList(g);
+          if (label) line1(label, { font: 'F2', size: 9.5, color: BRASS, gap: 12 });
+          if (chips) paragraph(chips, { size: 10, lineGap: 13, gapAfter: 6 });
+        });
+        y -= 6;
     });
-    y -= 6;
-  }
 
   // ================= EDUCATION / CERTIFICATIONS / TRAININGS =================
   document.querySelectorAll('.stack > section.block').forEach(function (section) {
