@@ -753,8 +753,13 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block intro-block">
+    <div class="intro-grid">
       <div class="intro-skills">
-        <div class="block-head"><h2>Technology Stack</h2><span class="rule"></span></div>
+        <div class="block-head"><h2>Technology & Tools</h2><span class="rule"></span></div>
         <div class="skill-group">
           <h4>IT Audit</h4>
           <div class="chips">
@@ -901,7 +906,7 @@
             </div>
             <ul class="promo-list">
               <li>
-                <div class="pos-row">Computer Programmer I <span class="yr">Jun 2019 – Oct 2019</span></div>
+                <div class="pos-row">Computer Programmer I<span class="yr">Jun 2019 – Oct 2019</span></div>
                 <!-- <p class="desc">[First role in government audit after moving from private-sector development. Describe how your dev background shaped your approach to audit work.]</p> -->
                  <ul class="accomplishments">
                   <li>Produced comprehensive documentation and diagrams for developed applications, improving knowledge transfer and maintenance.</li>
@@ -1894,6 +1899,12 @@ function generateAndDownloadPDF() {
         var posLine = posYr ? ('- ' + posName + '  (' + posYr + ')') : ('- ' + posName);
         if (posName) line1(posLine, { font: 'F2', size: 9.5, indent: 10, gap: 12 });
         if (posDesc) paragraph(posDesc, { size: 9, color: MUTED, indent: 18, lineGap: 12, gapAfter: 4 });
+        var accItems = li.querySelectorAll('.accomplishments li');
+        accItems.forEach(function (acc) {
+          var accText = textOf(acc);
+          if (accText) paragraph('> ' + accText, { size: 9, color: INK, indent: 20, lineGap: 12, gapAfter: 3 });
+        });
+        if (accItems.length) y -= 3;
       });
       y -= 8;
     });
