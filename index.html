@@ -536,6 +536,33 @@
     margin-bottom: 7px;
   }
 
+  /* live demo button (add .project-links inside .project-body, after .tech-stack) */
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .live-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: var(--surface);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  [data-theme="dark"] .live-btn { color: #10141B; }
+  .live-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .live-btn svg { width: 13px; height: 13px; }
+
   /* audit experience */
   .audit-entry {
     padding: 18px 0;
@@ -643,6 +670,9 @@
     section.block { break-inside: avoid; }
     .ledger-entry, .project-card, .audit-entry { break-inside: avoid; }
     .carousel-arrow, .carousel-dots { display: none !important; }
+    .live-btn { background: none !important; color: #111 !important; border: none; padding: 0; text-transform: none; }
+    .live-btn svg { display: none; }
+    .live-btn::after { content: ': ' attr(href); }
     .carousel-track { overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .img-placeholder { flex: none; }
   }
@@ -1025,6 +1055,97 @@
       <section class="block" id="projects">
         <div class="block-head"><h2>Project Experience</h2><span class="rule"></span></div>
         <div class="project-grid">
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img src="images/proj-alon1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-alon2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-alon3.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-alon4.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Alon Admin — Angular + Tailwind template</div>
+              <div class="t2">Personal Project · 2026</div>
+              <div class="role"><span class="label">Role</span>Designer and Developer</div>
+              <p>A ready-to-use admin dashboard template for online stores, with sign-in, dashboard, orders, products, customers and reports pages. It includes switchable color themes with dark mode, loading skeletons, empty and error pages, and a fully responsive layout, and it deploys automatically to GitHub Pages through GitHub Actions.</p>
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Angular 22</span>
+                <span class="chip">Tailwind CSS 4</span>
+                <span class="chip">Typescript</span>
+                <span class="chip">Github Actions</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a class="live-btn" href="https://waynelazam.github.io/alon-admin-angular/" target="_blank" rel="noopener">
+                  View Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+              <!-- Live demo button: uncomment and replace the href with the live URL.
+                   Copy this block into any other card (right after its tech-stack) that has a live site. -->
+              <!--
+              <div class="project-links">
+                <a class="live-btn" href="https://your-live-site-url" target="_blank" rel="noopener">
+                  View Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+              -->
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-images">
+              <div class="carousel-track">
+                <div class="img-placeholder"><img src="images/proj-ulap1.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-ulap2.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-ulap3.webp"/></div>
+                <div class="img-placeholder"><img src="images/proj-ulap4.webp"/></div>
+              </div>
+              <button class="carousel-arrow carousel-prev" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="carousel-arrow carousel-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+              <div class="carousel-dots"></div>
+            </div>
+            <div class="project-body">
+              <div class="t1">Ulap Admin — Angular Material</div>
+              <div class="t2">Personal Project · 2026</div>
+              <div class="role"><span class="label">Role</span>Designer and Developer</div>
+              <p>A ready-to-use admin dashboard template for online stores, with sign-in, dashboard, orders, products, customers and reports pages. It includes switchable color themes with dark mode, loading skeletons, empty and error pages, and a fully responsive layout, and it deploys automatically to GitHub Pages through GitHub Actions.</p>
+              <div class="tech-stack">
+                <span class="label">Tech Stack</span>
+                <div class="chips">
+                <span class="chip">Angular 22</span>
+                <span class="chip">Angular Material 3</span>
+                <span class="chip">Typescript</span>
+                <span class="chip">Github Actions</span>
+                </div>
+              </div>
+              <div class="project-links">
+                <a class="live-btn" href="https://waynelazam.github.io/ulap-admin-material/" target="_blank" rel="noopener">
+                  View Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+              <!-- Live demo button: uncomment and replace the href with the live URL.
+                   Copy this block into any other card (right after its tech-stack) that has a live site. -->
+              <!--
+              <div class="project-links">
+                <a class="live-btn" href="https://your-live-site-url" target="_blank" rel="noopener">
+                  View Live Demo
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
+                </a>
+              </div>
+              -->
+            </div>
+          </div>
+
 
           <div class="project-card">
             <div class="project-images">
@@ -1949,6 +2070,9 @@ function generateAndDownloadPDF() {
       if (t2) line1(t2, { size: 9, color: MUTED, gap: 12 });
       if (roleText) line1('Role: ' + roleText, { size: 9, color: BRASS, gap: 12 });
       if (desc) paragraph(desc, { size: 9, color: MUTED, lineGap: 12, gapAfter: 4 });
+      var liveEl = card.querySelector('.project-links .live-btn');
+      var liveUrl = liveEl ? liveEl.getAttribute('href') : '';
+      if (liveUrl) line1('Live Demo: ' + liveUrl, { size: 9, color: BRASS, gap: 12 });
       y -= 8;
     });
   }
